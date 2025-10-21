@@ -1,0 +1,72 @@
+#ifndef LAB3B_THREADPOOL_HPP
+#define LAB3B_THREADPOOL_HPP
+
+#include <mutex>
+#include <condition_variable>
+#include <thread>
+#include <functional>
+#include <vector>
+#include <queue>
+#include <iostream>
+
+using namespace std;
+
+class ThreadPool {
+public:
+    ThreadPool() {
+        start();
+    }
+
+    ~ThreadPool() {
+        stop();
+    }
+
+    void start() {
+        const uint64_t num_threads = jthread::hardware_concurrency();   // Max № of threads the system supports
+        for (uint64_t i = 0; i < num_threads; ++i)
+            threads.emplace_back(&ThreadPool::ThreadLoop, this, ssource.get_token());
+        cout << "Initialized " << num_threads << " threads.\n";
+    }
+
+    template<typename Func>
+    void enqueue(Func&& job) {
+        {
+            scoped_lock<mutex> lock{queue_mutex};
+            jobs.push(std::forward<Func>(job));
+        }
+        mutex_condition.notify_one();
+    }
+
+    void stop() {
+        ssource.request_stop();
+        mutex_condition.notify_all();
+        for (auto &active_thread: threads)
+            active_thread.join();
+        threads.clear();
+    }
+
+    bool busy() {
+        scoped_lock<mutex> lock{queue_mutex};
+        return !jobs.empty();
+    }
+
+private:
+    stop_source ssource;
+    mutex queue_mutex;                      // Prevents data races to the job queue
+    condition_variable mutex_condition;     // Allows threads to wait on new jobs or termination
+    vector<jthread> threads;
+    queue<function<void()> > jobs;
+
+    void ThreadLoop(const stop_token &stoken) {
+        for (function<void()> job; true; job()) {
+            unique_lock<mutex> lock{queue_mutex};
+            mutex_condition.wait(lock, [&] { return !jobs.empty() || stoken.stop_requested(); });
+            if (jobs.empty() && stoken.stop_requested())
+                return;
+            job = jobs.front();
+            jobs.pop();
+        }
+    }
+};
+
+#endif

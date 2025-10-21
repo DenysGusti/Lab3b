@@ -1,0 +1,224 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE scene SYSTEM "scene.dtd">
+
+<scene output_file="chess.png">
+    <background_color r="0.125" g="0.2" b="0.225"/>
+
+    <!-- Camera -->
+    <camera>
+        <position x="3.0" y="1.0" z="2.5"/>
+        <lookat x="3.0" y="0.0" z="-7.5"/>
+        <up x="0.0" y="1.0" z="0.0"/>
+        <horizontal_fov angle="67"/>
+        <resolution horizontal="1024" vertical="1024"/>
+        <max_bounces n="8"/>
+    </camera>
+
+    <!-- Lights -->
+    <lights>
+        <ambient_light>
+            <color r="0.4" g="0.4" b="0.4"/>
+        </ambient_light>
+        <spot_light>
+            <color r="1.0" g="1.0" b="1.0"/>
+            <position x="3.0" y="1.0" z="2.5"/>
+            <direction x="0.0" y="-1.0" z="-10.0"/>
+            <falloff alpha1="30" alpha2="45" />
+        </spot_light>
+    </lights>
+
+    <!-- Surfaces -->
+    <surfaces>
+
+        <!-- Chessboard -->
+        <mesh name="board.obj">
+            <material_textured>
+                <texture name="mramor6x6.png"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="200"/>
+                <reflectance r="0"/>
+                <transmittance t="0"/>
+                <refraction iof="0"/>
+            </material_textured>
+            <transform>
+                <translate x="3.0" y="-1.5" z="-3.0"/>
+                <scale x="4" y="1" z="4"/>
+            </transform>
+        </mesh>
+
+        <!-- === WHITE PIECES === -->
+
+        <!-- White King -->
+        <mesh name="king.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="3.5" y="-1.5" z="0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- White Queen -->
+        <mesh name="queen.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="2.5" y="-1.5" z="0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- White Knight -->
+        <mesh name="knight.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="0.5" y="-1.5" z="0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- White Pawns -->
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="-0.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="1.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="1" g="1" b="1"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="4.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- === BLACK PIECES === -->
+
+        <!-- Black King -->
+        <mesh name="king.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="3.5" y="-1.5" z="-1.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- Black Queen -->
+        <mesh name="queen.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="2.5" y="-1.5" z="-1.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- Black Knight -->
+        <mesh name="knight.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="5.5" y="-1.5" z="-1.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+
+        <!-- Black Pawns -->
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="0.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="4.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+        <mesh name="pawn.obj">
+            <material_solid>
+                <color r="0.05" g="0.05" b="0.05"/>
+                <phong ka="0.3" kd="0.9" ks="1.0" exponent="100"/>
+                <reflectance r="0.3"/>
+                <transmittance t="0.0"/>
+                <refraction iof="0.0"/>
+            </material_solid>
+            <transform>
+                <translate x="6.5" y="-1.5" z="-0.5"/>
+                <scale x="0.5" y="0.5" z="0.5"/>
+            </transform>
+        </mesh>
+    </surfaces>
+</scene>
